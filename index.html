@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NG yapay çiçek & bitki Kataloğu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1b4332;
+            --primary-light: #2d6a4f;
+            --accent: #f6c5f0;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #545c6b;
+            --border: #dee7f9;
+            --danger: #886868;
+            --radius: 14px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        header {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 16px 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            flex: 1;
+            max-width: 750px;
+            justify-content: flex-end;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 11px 16px 11px 40px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        select.sort-select {
+            padding: 11px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            background: rgb(251, 249, 248);
+            color: var(--text-main);
+            cursor: pointer;
+            outline: none;
+        }
+
+        select.sort-select:focus {
+            border-color: var(--primary);
+        }
+
+        .cart-btn {
+            background: var(--primary);
+            color: rgb(255, 255, 255);
+            border: none;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+
+        .cart-btn:hover {
+            background: var(--primary-light);
+        }
+
+        .cart-badge {
+            background: #ffffff;
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .categories-bar {
+            max-width: 1400px;
+            margin: 20px auto 0;
+            padding: 0 24px 8px;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            align-items: center;
+        }
+
+        .cat-btn {
+            background: rgb(232, 229, 229);
+            border: 1px solid var(--border);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .cat-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .cat-btn.active {
+            background: var(--primary);
+            color: rgb(255, 255, 255);
+            border-color: var(--primary);
+        }
+
+        .uv-btn {
+            background: #ecfdf5;
+            border: 1px solid #6ee7b7;
+            color: #065f46;
+            font-weight: 600;
+        }
+
+        .uv-btn:hover {
+            border-color: #059669;
+        }
+
+        .uv-btn.active {
+            background: #059669;
+            color: #ffffff;
+            border-color: #059669;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 20px auto 60px;
+            padding: 0 24px;
+        }
+
+        .results-info {
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            background: #e5eaf0;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .img-wrapper img {
+            transform: scale(1.04);
+        }
+
+        .product-code {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(254, 248, 248, 0.92);
+            backdrop-filter: blur(4px);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .uv-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(8, 210, 146, 0.95);
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+
+        .product-info {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-cat {
+            font-size: 12px;
+            color: var(--primary-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .product-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .product-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .spec-tag {
+            background: #f0f0f3;
+            color: #374151;
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .spec-tag.uv-tag {
+            background: #d1fae5;
+            color: #065f46;
+            font-weight: 600;
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            gap: 10px;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .add-btn {
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .add-btn:hover {
+            background: var(--primary);
+            color: rgb(255, 255, 255);
+        }
+
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 200;
+            display: none;
+            justify-content: flex-end;
+        }
+
+        .cart-overlay.open {
+            display: flex;
+        }
+
+        .cart-drawer {
+            background: rgb(249, 248, 248);
+            width: 100%;
+            max-width: 440px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h2 {
+            font-size: 19px;
+            color: var(--primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+        }
+
+        .cart-item img {
+            width: 64px;
+            height: 64px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: #f1f5f9;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .cart-item-code {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .cart-item-price {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 4px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--border);
+            background: #f9fafb;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            background: #f9fafb;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .clear-btn {
+            padding: 12px 16px;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            background: white;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .copy-order-btn {
+            flex: 1;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.408);
+            z-index: 300;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: white;
+            max-width: 800px;
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            background: #f1f5f9;
+        }
+
+        .modal-body {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: rgb(222, 175, 175);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        @media (max-width: 700px) {
+            .modal-card {
+                grid-template-columns: 1fr;
+            }
+            .modal-img {
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                NG yapay çiçek <br>Dekorasyon🌿<span>2026 Ürün Kataloğu</span>
+            </div>
+
+            <div class="controls">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Ürün adı, kodu (ör: GM2005) veya malzeme ara...">
+                </div>
+
+                <select id="sortSelect" class="sort-select">
+                    <option value="default">Sıralama: Varsayılan</option>
+                    <option value="price-asc">Fiyat: En Düşükten En Yükseğe</option>
+                    <option value="price-desc">Fiyat: En Yüksekten En Düşüğe</option>
+                    <option value="name-asc">İsim: A - Z</option>
+                </select>
+
+                <button class="cart-btn" onclick="toggleCart()">
+                    🍀 Ürünler <span class="cart-badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="categories-bar" id="categoryBar">
+        <button class="cat-btn uv-btn" id="uvFilterBtn" onclick="toggleUvFilter()">☀️ UV katkılı</button>
+        <button class="cat-btn active" data-cat="all">Tümü</button>
+        <button class="cat-btn" data-cat="Yapay Ağaçlar">Yapay Ağaçlar</button>
+        <button class="cat-btn" data-cat="Yapay Bitkiler">Yapay Bitkiler</button>
+        <button class="cat-btn" data-cat="Yapay Çiçekler">Yapay Çiçekler</button>
+        <button class="cat-btn" data-cat="Yapay Meyve ve Sebze">Yapay Meyve ve Sebze</button>
+        <button class="cat-btn" data-cat="Yeşillik & Sarmaşık">Yeşillik & Sarmaşık</button>
+        <button class="cat-btn" data-cat="Buketler">Buketler</button>
+        <button class="cat-btn" data-cat="Aranjmanlar">Aranjmanlar</button>
+        <button class="cat-btn" data-cat="Sepet/Saksı/Vazo & Aksesuar">Sepet/Saksı/Vazo & Aksesuar</button>
+    </div>
+
+    <main class="main-container">
+        <div class="results-info" id="resultsInfo">Toplam ürün gösteriliyor</div>
+        <div class="products-grid" id="productsGrid"></div>
+    </main>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCartOnBg(event)">
+        <div class="cart-drawer">
+            <div class="cart-header">
+                <h2>🛒 Ürün Sepeti</h2>
+                <button class="close-btn" onclick="toggleCart()">×</button>
+            </div>
+            <div class="cart-items" id="cartItemsContainer"></div>
+            <div class="cart-footer">
+                <div class="total-row">
+                    <span>Toplam Tutarı:</span>
+                    <span id="cartTotal">0,00 ₺</span>
+                </div>
+                <div class="cart-actions">
+                    <button class="clear-btn" onclick="clearCart()">Temizle</button>
+                    <button class="copy-order-btn" onclick="copyOrderList()">📋 Listeyi Kopyala</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="productModal" onclick="closeModalOnBg(event)">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <img id="modalImg" class="modal-img" src="" alt="">
+            <div class="modal-body">
+                <div>
+                    <div id="modalCode" style="font-size:13px; font-weight:700; color:#2d6a4f; margin-bottom:4px;"></div>
+                    <h2 id="modalTitle" style="font-size:22px; margin-bottom:12px;"></h2>
+                    <div id="modalSpecs" class="product-specs" style="margin-bottom:16px;"></div>
+                    <p id="modalDesc" style="font-size:14px; color:#4b5563; line-height:1.6;"></p>
+                </div>
+                <div style="margin-top:24px; padding-top:16px; border-top:1px solid #e5e7eb; display:flex; justify-content:space-between; align-items:center;">
+                    <span id="modalPrice" class="price"></span>
+                    <button id="modalAddBtn" class="cart-btn">Ürünü Ekle</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            {
+                code: "DLN starliçe",
+                name: "starliçe (180 cm)",
+                category: "Yapay Ağaçlar",
+                price: 7800,
+                size: "180 cm",
+                material: "Plastik",
+                uv: false,
+                image: "images/DLNstarliçe.jpeg",
+                description: "Yoğun, 17 iri yapraklı . Salon, ofis ve kafe dekorasyonu için uygundur. Toprak saksılı."
+            },
+            {
+                code: "limon dalı",
+                name: "Limon dalı",
+                category: "Yapay Meyve ve Sebze",
+                price: 460,
+                size: "70 cm",
+                material: "Plastik",
+                uv: false,
+                image: "images/irilimondal.jpeg",
+                description: "limon dalı. Aranjman için kullanılır. Salon, ofis ve kafe dekorasyonu için uygundur."
+            },
+            {
+                code: "GM6083",
+                name: "Islak Dokulu Gala çiçeği",
+                category: "Yapay Çiçekler",
+                price: 325,
+                size: "60 cm",
+                material: "Silikon (Islak Doku / Real Touch)",
+                uv: false,
+                image: "images/sgala.jpeg",
+                description: "Dokunulduğunda gerçek çiçek hissi veren özel silikon yapraklı gala çiçeği. Solmaz, kolay temizlenir."
+            },
+            {
+                code: "GM6086 somon",
+                name: "Islak Dokulu gül dalı (7 kafalı)",
+                category: "Yapay Çiçekler",
+                price: 720,
+                size: "65 cm",
+                material: "Silikon (Islak Doku / Real Touch)",
+                uv: false,
+                image: "images/ıslakçalgülü.jpeg",
+                description: "Dokunulduğunda gerçek çiçek hissi veren özel silikon yapraklı 4 kafalı ve 2 goncalı gül. Solmaz, kolay temizlenir."
+            },
+            {
+                code: "GM6085",
+                name: "Islak Dokulu gül dalı (3 kafalı)",
+                category: "Yapay Çiçekler",
+                price: 625,
+                size: "65 cm",
+                material: "Silikon (Islak Doku / Real Touch)",
+                uv: false,
+                image: "images/ıslakgül.jpeg",
+                description: "Dokunulduğunda gerçek çiçek hissi veren özel silikon yapraklı 3 kafalı kırmızı gül. Solmaz, kolay temizlenir."
+            },
+            {
+                code: "GM3867",
+                name: "Plumeria dalı",
+                category: "Yapay Çiçekler",
+                price: 530,
+                size: "75 cm",
+                material: "Silikon ve Plastik dokulu",
+                uv: false,
+                image: "images/plumerias.jpeg",
+                description: "uzun dallı, canlı çiçek dokusunu veren silikon yapraklı, kolay temizlenir."
+            },
+            {
+                code: "gelin buketi",
+                name: "Gelin Buketi",
+                category: "Buketler",
+                price: 1800,
+                size: "30 cm",
+                material: "ıslak lilyum, ıslak pembe gül, cipso",
+                uv: false,
+                image: "images/gelinbuket.jpeg",
+                description: "Canlı beyaz, pembe tonlarında, Gelin çiçeği ve özel günler için ideal buket."
+            },
+            {
+                code: "GM3787",
+                name: "Guzmanya",
+                category: "Yapay Bitkiler",
+                price: 5250,
+                size: "60 cm",
+                material: "plastik",
+                uv: false,
+                image: "images/guzmanya.jpeg",
+                description: "sıradışı tasarıma ayit. salon, kafe ve ofis için idealdir."
+            },
+            {
+                code: "GM6002 (açık yeşil)",
+                name: "Okaliptus",
+                category: "Yapay Bitkiler",
+                price: 210,
+                size: "68 cm",
+                material: "plastik",
+                uv: false,
+                image: "images/okalistus210.jpeg",
+                description: "açık yeşil tonunda, aranjmanlara ve buket kullanımına uygundur."
+            },
+            {
+                code: "GM6141 (krem rengi)",
+                name: "Okaliptus",
+                category: "Yapay Bitkiler",
+                price: 490,
+                size: "70 cm",
+                material: "kumaşımsı naylon",
+                uv: false,
+                image: "images/iriokaliptus.jpeg",
+                description: "Krem tonunda, aranjmanlara ve buket kullanımına uygundur."
+            },
+            {
+                code: "gül",
+                name: "şoklandırılmış kırmızı gül",
+                category: "Aranjmanlar",
+                price: 650,
+                size: "5 x 5 x 10 cm",
+                material: "Şeffaf cam",
+                uv: false,
+                image: "images/şokgül.jpeg",
+                description: "şoklandırılmış canlı gül, iç mekan dekorasyonu için uygundur."
+            },
+            {
+                code: "GM3774",
+                name: "Yelpaze palmiye yaprağı",
+                category: "Yapay Bitkiler",
+                price: 595,
+                size: "50 cm",
+                material: "Silikon dokulu",
+                uv: false,
+                image: "images/yelpazepalmiyeyaprağı.jpeg",
+                description: "yelpaze görünümlü palmiye yaprağı."
+            },
+            {
+                code: "GM6133",
+                name: "Eğrelti otu",
+                category: "Yapay Bitkiler",
+                price: 220,
+                size: "40 cm",
+                material: "plastik dokulu",
+                uv: false,
+                image: "images/egreltiotu.jpeg",
+                description: "Yeşillik, aranjmaların dibini kullanılabilir."
+            },
+            {
+                code: "serkan küçük (açık yeşil)",
+                name: "Küçük yeşil serkan",
+                category: "Yeşillik & Sarmaşık",
+                price: 195,
+                size: "25 cm",
+                material: "silikon",
+                uv: false,
+                image: "images/kserkan.jpeg",
+                description: "aranjmanlar kullanımı için uygundur."
+            },
+            {
+                code: "serkan beyaz nergiz",
+                name: "Beyaz nergiz serkan",
+                category: "Yeşillik & Sarmaşık",
+                price: 595,
+                size: "60 cm",
+                material: "UV katkılı, plastik dokulu",
+                uv: true,
+                image: "images/beyaznergizserkan.jpeg",
+                description: "Dış mekan & İç mekan kullanımına uygun."
+            },
+            {
+                code: "serkan mor nergiz",
+                name: "Mor nergiz serkan",
+                category: "Yeşillik & Sarmaşık",
+                price: 595,
+                size: "60 cm",
+                material: "UV katkılı, plastik dokulu",
+                uv: true,
+                image: "images/mornergizserkan.jpeg",
+                description: "Dış & İç mekan kullanımına uygun."
+            },
+            {
+                code: "serkan turuncu çay",
+                name: "Turuncu çay serkan",
+                category: "Yeşillik & Sarmaşık",
+                price: 495,
+                size: "60 cm",
+                material: "UV katkılı, plastik dokulu",
+                uv: true,
+                image: "images/turuncuçayserkan.jpeg",
+                description: "Dış mekan & İç mekan kullanımına uygun."
+            },
+            {
+                code: "serkan yeşil çay",
+                name: "Yeşil çay serkan",
+                category: "Yeşillik & Sarmaşık",
+                price: 495,
+                size: "60 cm",
+                material: "UV katkılı, plastik dokulu",
+                uv: true,
+                image: "images/yeşilçayserkan.jpeg",
+                description: "Dış mekan & İç mekan kullanımına uygun."
+            },
+            {
+                code: "serkan kahve çay",
+                name: "kahve çay serkan",
+                category: "Yeşillik & Sarmaşık",
+                price: 495,
+                size: "60 cm",
+                material: "UV katkılı, plastik dokulu",
+                uv: true,
+                image: "images/kahveçayserkan.jpeg",
+                description: "Dış mekan & İç mekan kullanımına uygun."
+            },
+            {
+                code: "Deniz kabuğu",
+                name: "Deniz kabukları",
+                category: "Sepet/Saksı/Vazo & Aksesuar",
+                price: 1200,
+                size: "10 x 10 cm",
+                material: "gerçek deniz kabukları",
+                uv: false,
+                image: "images/denizkabuk.jpeg",
+                description: "sepetin içinde deniz kabukları çeşitleri."
+            }
+        ];
+
+        let currentCategory = "all";
+        let onlyUv = false;
+        let cart = [];
+
+        function hasUvProtection(product) {
+            return Boolean(product.uv) || (product.material && product.material.toLowerCase().includes("uv"));
+        }
+
+        function formatPrice(num) {
+            return num.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
+        }
+
+        function toggleUvFilter() {
+            onlyUv = !onlyUv;
+            const btn = document.getElementById('uvFilterBtn');
+            btn.classList.toggle('active', onlyUv);
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            const sortValue = document.getElementById('sortSelect').value;
+            const grid = document.getElementById('productsGrid');
+
+            let filtered = products.filter(p => {
+                const matchesCat = currentCategory === "all" || p.category === currentCategory;
+                const matchesUv = !onlyUv || hasUvProtection(p);
+                const matchesSearch =
+                    p.name.toLowerCase().includes(searchTerm) ||
+                    p.code.toLowerCase().includes(searchTerm) ||
+                    p.material.toLowerCase().includes(searchTerm) ||
+                    p.description.toLowerCase().includes(searchTerm) ||
+                    (hasUvProtection(p) && (searchTerm.includes("uv") || searchTerm.includes("dış")));
+                return matchesCat && matchesUv && matchesSearch;
+            });
+
+            if (sortValue === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortValue === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortValue === 'name-asc') {
+                filtered.sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+            }
+
+            document.getElementById('resultsInfo').textContent = `Toplam ${filtered.length} ürün listeleniyor`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:60px 20px; color:#6b7280;">
+                    <h3>Aradığınız kriterlere uygun ürün bulunamadı.</h3>
+                    <p>Farklı bir ürün kodu veya kelime deneyebilirsiniz.</p>
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(product => {
+                const isUv = hasUvProtection(product);
+                return `
+                <div class="product-card">
+                    <div class="img-wrapper" onclick="openModal('${product.code}')">
+                        <span class="product-code">Kod: ${product.code}</span>
+                        ${isUv ? `<span class="uv-badge">☀️ UV Katkılı</span>` : ''}
+                        <img src="${product.image}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/400x300?text=Görsel+Yok'">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-cat">${product.category}</div>
+                        <div class="product-title" onclick="openModal('${product.code}')">${product.name}</div>
+                        <div class="product-specs">
+                            <span class="spec-tag">📏 ${product.size}</span>
+                            <span class="spec-tag">✨ ${product.material}</span>
+                            ${isUv ? `<span class="spec-tag uv-tag">☀️ Güneş & Yağmura Dayanıklı</span>` : ''}
+                        </div>
+                        <div class="product-desc">${product.description}</div>
+                        <div class="card-footer">
+                            <div class="price">${formatPrice(product.price)}</div>
+                            <button class="add-btn" onclick="addToCart('${product.code}')">+ Ürünü Ekle</button>
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        document.getElementById('categoryBar').addEventListener('click', (e) => {
+            const catBtn = e.target.closest('.cat-btn[data-cat]');
+            if (catBtn) {
+                document.querySelectorAll('.cat-btn[data-cat]').forEach(btn => btn.classList.remove('active'));
+                catBtn.classList.add('active');
+                currentCategory = catBtn.dataset.cat;
+                renderProducts();
+            }
+        });
+
+        document.getElementById('searchInput').addEventListener('input', renderProducts);
+        document.getElementById('sortSelect').addEventListener('change', renderProducts);
+
+        function addToCart(code) {
+            const product = products.find(p => p.code === code);
+            const existing = cart.find(item => item.code === code);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        function changeQty(code, delta) {
+            const item = cart.find(i => i.code === code);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.code !== code);
+            }
+            updateCartUI();
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cartCount');
+            const container = document.getElementById('cartItemsContainer');
+            const totalEl = document.getElementById('cartTotal');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            countEl.textContent = totalItems;
+            totalEl.textContent = formatPrice(totalPrice);
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color:#6b7280; margin-top:40px;">Sepetiniz şu an boş.</p>`;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="cart-item-info">
+                        <div class="cart-item-code">Kod: ${item.code}</div>
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">${formatPrice(item.price * item.qty)}</div>
+                    </div>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeQty('${item.code}', -1)">-</button>
+                        <span style="font-weight:600; min-width:20px; text-align:center;">${item.qty}</span>
+                        <button class="qty-btn" onclick="changeQty('${item.code}', 1)">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() {
+            document.getElementById('cartOverlay').classList.toggle('open');
+        }
+
+        function closeCartOnBg(e) {
+            if (e.target.id === 'cartOverlay') toggleCart();
+        }
+
+        function copyOrderList() {
+            if (cart.length === 0) return alert("Sepet boş!");
+            let text = "🌿 *TEKLİF LİSTESİ*\n\n";
+            cart.forEach((item, idx) => {
+                text += `${idx + 1}. [${item.code}] ${item.name} — ${item.qty} Adet x ${formatPrice(item.price)} = ${formatPrice(item.price * item.qty)}\n`;
+            });
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            text += `\n*TOPLAM TUTARI: ${formatPrice(total)}*`;
+
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Liste panoya kopyalandı! WhatsApp veya mesaj olarak yapıştırabilirsiniz.");
+            });
+        }
+
+        function openModal(code) {
+            const p = products.find(item => item.code === code);
+            if (!p) return;
+            const isUv = hasUvProtection(p);
+
+            document.getElementById('modalImg').src = p.image;
+            document.getElementById('modalCode').textContent = `Ürün Kodu: ${p.code} • ${p.category}`;
+            document.getElementById('modalTitle').textContent = p.name;
+            document.getElementById('modalSpecs').innerHTML = `
+                <span class="spec-tag">📏 Boyut: ${p.size}</span>
+                <span class="spec-tag">✨ Malzeme: ${p.material}</span>
+                ${isUv ? `<span class="spec-tag uv-tag">☀️ UV Katkılı (Güneş, yağmur ve kara dayanıklı)</span>` : ''}
+            `;
+            document.getElementById('modalDesc').textContent = p.description;
+            document.getElementById('modalPrice').textContent = formatPrice(p.price);
+            document.getElementById('modalAddBtn').onclick = () => {
+                addToCart(p.code);
+                closeModal();
+            };
+
+            document.getElementById('productModal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('open');
+        }
+
+        function closeModalOnBg(e) {
+            if (e.target.id === 'productModal') closeModal();
+        }
+
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
